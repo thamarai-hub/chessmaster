@@ -671,12 +671,8 @@ const DATA = {
     {id:'tournament',name:'Tournament Preparation',short:'Tournament',glyph:'♜',levels:[1,2,3],levelText:'All levels',desc:'Develop the discipline, strategy, and confidence needed for competitive play.',
      motif:{pcs:[['w','k',1,1],['w','r',0,1],['b','k',6,0],['b','r',7,0],['w','p',2,1],['b','p',5,0]]},note:'Prep, clocks and notation'}
   ],
-  /* Placeholder profiles. Replace with verified names, titles, ratings and bios. */
+  /* Add an instructor only with a verified name, title, rating and bio. */
   masters:[
-    {id:'a',title:'GM',name:'Master Name A',glyph:'♛',spec:'Middlegame strategy',intro:'Placeholder profile for a Grandmaster who teaches planning, pawn structures and attacking play.'},
-    {id:'b',title:'IM',name:'Master Name B',glyph:'♞',spec:'Opening repertoire',intro:'Placeholder profile for an International Master who builds practical repertoires for club players.'},
-    {id:'c',title:'GM',name:'Master Name C',glyph:'♝',spec:'Tactics and calculation',intro:'Placeholder profile for a Grandmaster known for sharp calculation and combinational play.'},
-    {id:'d',title:'IM',name:'Master Name D',glyph:'♚',spec:'Endgame technique',intro:'Placeholder profile for an International Master who teaches clean, practical endgame technique.'}
   ],
   /* Classes. status: open | soon | full | done. Times are stored in IST.
      Empty until the first schedule is final: the site then shows "coming soon" and a WhatsApp sign-up. */
@@ -856,7 +852,6 @@ function miniBoard(t){
 /* ============ VIEWS ============ */
 function viewHome(){
   const upcoming=DATA.classes.filter(c=>c.status==='open').sort((a,b)=>a.start.localeCompare(b.start)).slice(0,3);
-  const nextFor=id=>DATA.classes.filter(c=>c.master===id&&(c.status==='open'||c.status==='soon')).sort((a,b)=>a.start.localeCompare(b.start))[0];
   return `<div class="view">
   <section class="hero">
     <span class="bgp hide-m" data-depth="18" style="left:-2%;top:6%;font-size:13rem">${G('♜')}</span>
@@ -877,7 +872,6 @@ function viewHome(){
         <div class="board-frame"><div class="board" id="heroBoard" role="img" aria-label="Chessboard showing the Giuoco Piano opening being played"></div>
           <div class="files" aria-hidden="true"><span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span></div></div>
         <div class="stage-row">
-          <div class="float mcard"><span class="avatar" aria-hidden="true"><span class="glyph">${G('♛')}</span></span><div><div style="display:flex;gap:8px;align-items:center">${tbadge('GM')}<b style="font-size:.9375rem">Master Name A</b></div><div class="cap muted" style="margin-top:2px">Middlegame strategy · <span class="ph">Placeholder</span></div></div></div>
           <div class="float topics" aria-label="Topics"><span class="tchip"><span class="glyph">${G('♞')}</span>Opening</span><span class="tchip"><span class="glyph">${G('♛')}</span>Middlegame</span><span class="tchip"><span class="glyph">${G('♚')}</span>Endgame</span></div>
           <div class="float live"><span class="livedot"></span>Live class · 90 min</div>
           <div class="float moves"><h4>Giuoco Piano</h4><div class="ml" id="moveList"></div></div>
@@ -922,27 +916,7 @@ function viewHome(){
     </div>
   </section>
 
-  <section class="section">
-    <div class="mband section rv">
-      <div class="wrap">
-        <div class="shead-row">${sectionHead('Meet your chess masters','Your Next Teacher Could Be a Grandmaster.','Every instructor holds a FIDE title. The profiles below are placeholders until verified biographies, titles and ratings are added.')}
-          <a class="btn btn-y" href="#schedule">See all classes ${ic('arrow','arrow')}</a></div>
-        <div class="mrow" id="mrow">
-          ${DATA.masters.map(m=>{const n=nextFor(m.id);return `<article class="mcardx">
-            <div class="portrait" aria-hidden="true">${tbadge(m.title)}<span class="ph">Placeholder</span><span class="glyph">${G(m.glyph)}</span></div>
-            <div><h3>${esc(m.name)}</h3><span class="spec">${ic('target','sm')}${m.spec}</span></div>
-            <p>${esc(m.intro)}</p>
-            <div class="acts">
-              ${n?`<span class="next">${ic('cal','sm')}Next: ${esc(n.title)}</span>`:''}
-              <a class="btn btn-o btn-sm btn-block" href="#schedule-master-${m.id}">Learn with This Master</a>
-            </div></article>`}).join('')}
-        </div>
-        <div class="dots" id="mdots">${DATA.masters.map((_,i)=>`<b class="${i?'':'on'}"></b>`).join('')}</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section rv" style="padding-top:0">
+  <section class="section rv">
     <div class="wrap">
       <div class="shead-row">${sectionHead('Upcoming live masterclasses','Your Next Great Move Starts Here.',upcoming.length?`Times shown in ${tzShort()}. Seats are limited so every student can ask questions.`:'Seats will be limited so every student can ask questions.')}
         <a class="btn btn-o" href="#schedule">View Full Schedule ${ic('arrow','arrow')}</a></div>
